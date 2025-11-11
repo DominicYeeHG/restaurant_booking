@@ -9,7 +9,7 @@ function App() {
   const [time, setTime] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:4000/tables")
+    fetch("https://restaurant-backend.onrender.com/tables")
       .then((res) => res.json())
       .then((data) => setTables(data))
       .catch((err) => console.error("Error:", err));
@@ -21,7 +21,7 @@ function App() {
       return;
     }
 
-    const res = await fetch("http://localhost:4000/book", {
+    const res = await fetch("https://restaurant-backend.onrender.com/book", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
