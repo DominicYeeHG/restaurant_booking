@@ -8,8 +8,11 @@ function App() {
   const [people, setPeople] = useState(1);
   const [time, setTime] = useState("");
 
+  // ✅ 使用線上後端網址
+  const API_URL = "https://restaurant-backend-6ru7.onrender.com";
+
   useEffect(() => {
-    fetch("https://restaurant-backend.onrender.com/tables")
+    fetch(`${API_URL}/tables`)
       .then((res) => res.json())
       .then((data) => setTables(data))
       .catch((err) => console.error("Error:", err));
@@ -21,24 +24,29 @@ function App() {
       return;
     }
 
-    const res = await fetch("https://restaurant-backend.onrender.com/book", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name,
-        people,
-        time,
-        table_id: selectedTable.id,
-      }),
-    });
+    try {
+      const res = await fetch(`${API_URL}/book`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          people,
+          time,
+          table_id: selectedTable.id,
+        }),
+      });
 
-    const data = await res.json();
-    alert(data.message);
+      const data = await res.json();
+      alert(data.message);
 
-    // Refresh tables
-    fetch("http://localhost:4000/tables")
-      .then((res) => res.json())
-      .then((data) => setTables(data));
+      // ✅ 再次抓取線上桌位資料
+      fetch(`${API_URL}/tables`)
+        .then((res) => res.json())
+        .then((data) => setTables(data));
+    } catch (err) {
+      console.error("Booking Error:", err);
+      alert("Booking failed, please try again!");
+    }
   };
 
   return (
